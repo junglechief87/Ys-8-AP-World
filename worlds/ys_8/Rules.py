@@ -872,7 +872,7 @@ def set_location_rules(Ys8World: "Ys8World"):
         weakness_list = _FIGHT_WEAKNESS_MAPPINGS[fight]
         characters_can_hit_weakness = {damage_type: character for damage_type, character in Ys8World.damage_mapping.items() if damage_type in weakness_list}
         for characters in characters_can_hit_weakness.values():
-            add_rule(loc(fight), lambda state: state.has_any(characters, player))
+            add_rule(loc(fight), lambda state, chars=characters: state.has_any(chars, player))
 
     # Former Sanctuary Crypt B4 — underwater chests
     if options.former_sanctuary_crypt.value:
@@ -1631,8 +1631,8 @@ def set_location_rules(Ys8World: "Ys8World"):
             psyche_loc = loc(psyche_location)
             region_name = psyche_loc.parent_region.name if psyche_loc.parent_region else None
             boss_defeat = region_boss_mapping.get(region_name)
-            add_rule(psyche_loc, lambda state: state.has(boss_defeat, player))
-            add_rule(loc(psyche_fight), lambda state: state.has(access_item_name, player) and battle_logic(Ys8World, state, get_battle_req(Ys8World)["PSYCHE_FIGHT_GENERIC"]))
+            add_rule(psyche_loc, lambda state, bd=boss_defeat: state.has(bd, player))
+            add_rule(loc(psyche_fight), lambda state, ain=access_item_name: state.has(ain, player) and battle_logic(Ys8World, state, get_battle_req(Ys8World)["PSYCHE_FIGHT_GENERIC"]))
             if psyche_fight in _FIGHT_WEAKNESS_MAPPINGS.keys():
                 add_weakness_check(psyche_fight)
 
